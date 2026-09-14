@@ -56,6 +56,12 @@ function HowSection() {
   );
 }
 
+// Loops newsletter form endpoint, plus the mailing list new signups land in.
+// The list must be public in Loops — the form endpoint silently ignores
+// private lists, and the signup still succeeds without joining one.
+const LOOPS_FORM_ID = "cmn85yiux0kp10i0qxkxjaca3";
+const LOOPS_MAILING_LIST_ID = "cmtxjovzs5hrs0jzaa7cc12p8";
+
 function WaitlistForm({ id }: { id: string }) {
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
@@ -75,12 +81,12 @@ function WaitlistForm({ id }: { id: string }) {
     setStatus("submitting");
 
     try {
-      const res = await fetch("https://app.loops.so/api/newsletter-form/cmn85yiux0kp10i0qxkxjaca3", {
+      const res = await fetch(`https://app.loops.so/api/newsletter-form/${LOOPS_FORM_ID}`, {
         method: "POST",
         headers: {
           "Content-Type": "application/x-www-form-urlencoded",
         },
-        body: `email=${encodeURIComponent(trimmedEmail)}`,
+        body: `email=${encodeURIComponent(trimmedEmail)}&mailingLists=${encodeURIComponent(LOOPS_MAILING_LIST_ID)}`,
       });
 
       if (res.ok) {
