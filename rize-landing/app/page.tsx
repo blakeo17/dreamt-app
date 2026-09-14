@@ -154,7 +154,7 @@ export default function Home() {
           <h1>
             No More Excuses…
             <br />
-            <span className="h1-underline">Lock The F--K In</span>
+            <span className="h1-underline">Lock The F—K In</span>
           </h1>
 
           <p className="lede">
