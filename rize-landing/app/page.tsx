@@ -38,7 +38,7 @@ function Step({ num, title, desc, img, alt }: { num: string; title: string; desc
       </div>
       <p>{desc}</p>
       <div className="step-img">
-        <Image src={img} alt={alt} width={280} height={560} />
+        <Image src={img} alt={alt} width={280} height={560} sizes="(max-width: 480px) 360px, 280px" />
       </div>
     </div>
   );
@@ -139,7 +139,7 @@ export default function Home() {
     <div className={loaded ? "loaded" : ""}>
       <header>
         <div className="wrap header-inner">
-          <Image src="/logo.png" alt="RiZe" width={900} height={411} className="logo" priority />
+          <Image src="/logo.png" alt="RiZe" width={219} height={100} className="logo" priority />
         </div>
       </header>
 

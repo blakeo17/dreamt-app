@@ -111,7 +111,7 @@ header {
 h1 {
   font-family: var(--serif);
   font-weight: 500;
-  font-size: clamp(38px, 9.6vw, 58px);
+  font-size: clamp(32px, 9.6vw, 58px);
   line-height: 1.12;
   letter-spacing: -0.01em;
   color: var(--cream);
@@ -148,9 +148,12 @@ h1 {
   transform: scaleX(1);
 }
 
+/* narrow enough that the sentence always breaks to two lines, with
+   `balance` keeping them even rather than leaving a short widow */
 .hero p.lede {
   margin: 26px auto 0;
-  max-width: 440px;
+  max-width: 300px;
+  text-wrap: balance;
   font-size: clamp(16px, 4vw, 18px);
   color: var(--cream-dim);
   opacity: 0;
@@ -474,9 +477,10 @@ footer {
   color: var(--gray);
   font-size: 13px;
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   align-items: center;
-  gap: 16px;
+  gap: 8px 16px;
 }
 
 .footer-link {
@@ -573,6 +577,15 @@ footer {
   button {
     padding: 14px 16px;
     border-radius: 12px;
+  }
+
+  /* must stay >= 16px: iOS Safari auto-zooms the page when a smaller
+     input is focused, and never zooms back out */
+  input[type="email"] {
+    font-size: 16px;
+  }
+
+  button {
     font-size: 15px;
   }
 
