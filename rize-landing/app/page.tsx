@@ -3,6 +3,7 @@ import { Phone } from "./_components/Phone";
 import { RevealOnScroll } from "./_components/RevealOnScroll";
 import { SiteFooter } from "./_components/SiteFooter";
 import { SiteHeader } from "./_components/SiteHeader";
+import { WaitlistCount } from "./_components/WaitlistCount";
 import { WaitlistForm } from "./_components/WaitlistForm";
 
 const TRIO_SIZES = "(max-width: 640px) 46vw, (max-width: 1240px) 27vw, 330px";
@@ -64,6 +65,7 @@ export default function Home() {
           </p>
 
           <div className="signup">
+            <WaitlistCount />
             <WaitlistForm id="waitlist-form" />
           </div>
 
@@ -198,6 +200,7 @@ export default function Home() {
           <p className="sub">See you at the top.</p>
 
           <div className="signup">
+            <WaitlistCount />
             <WaitlistForm id="waitlist-form-2" />
           </div>
 

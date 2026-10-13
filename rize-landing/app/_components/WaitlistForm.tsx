@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState, type FormEvent } from "react";
+import { bumpCount } from "../_lib/waitlistCount";
 
 // Loops newsletter form endpoint, plus the mailing list new signups land in.
 // The list must be public in Loops — the form endpoint silently ignores
@@ -55,6 +56,9 @@ export function WaitlistForm({ id }: { id: string }) {
       if (res.ok) {
         setStatus("success");
         setEmail("");
+        // Move this person's own number right away. The next poll of
+        // /api/waitlist-count confirms it from Loops.
+        bumpCount();
       } else {
         setStatus("error");
         setErrorMsg("Something went wrong — try again.");
