@@ -1658,6 +1658,19 @@ footer a:hover {
   }
 }
 
+/* Short screens (iPhone SE and friends): claw back ~20px above the headline so
+   the Join button clears the fold comfortably. The counter pill keeps its
+   26px/16px spacing. */
+@media (max-height: 700px) {
+  .herotxt {
+    padding-top: clamp(16px, 4vw, 44px);
+  }
+
+  .struck {
+    margin-bottom: clamp(6px, 1.4vw, 18px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
