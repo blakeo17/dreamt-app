@@ -1,31 +1,44 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+import { LegalShell } from "../_components/LegalShell";
+
+export const metadata: Metadata = {
+  title: "RiZe Support",
+  description: "Get help with RiZe.",
+};
 
 export default function SupportPage() {
   return (
-    <div className="support-page">
-      <header className="support-header">
-        <Link href="/" className="back-link">
-          ← Back to RIZE
-        </Link>
-      </header>
-
-      <main className="support-main">
-        <span className="support-label">Support</span>
-        <h1>How can we help?</h1>
-        <p className="support-subtext">
-          Questions, feedback, or something broken — reach out and we&apos;ll get back to you.
+    <LegalShell current="support">
+      <div className="top">
+        <p className="eyebrow">Support</p>
+        <h1>
+          We&rsquo;ve got <em>you.</em>
+        </h1>
+        <p className="lede">
+          Questions, feedback, or something broken? Reach out and we&rsquo;ll
+          get back to you.
         </p>
+      </div>
 
-        <div className="contact-card">
-          <h2>Contact us</h2>
-          <p>We&apos;d love to hear from you.</p>
-          <a href="mailto:support@tryrize.app" className="contact-btn">
-            support@tryrize.app
-          </a>
-        </div>
+      <div className="card">
+        <h2>Contact us</h2>
+        <p>We&rsquo;d love to hear from you.</p>
+        <a className="btn" href="mailto:support@tryrize.app">
+          support@tryrize.app
+        </a>
+      </div>
 
-        <p className="response-time">Typical response time: 1–2 business days</p>
-      </main>
-    </div>
+      <p className="note">Typical response time: 1–2 business days</p>
+
+      <nav className="quick" aria-label="More help">
+        <Link href="/privacy">
+          Privacy Policy <span>→</span>
+        </Link>
+        <Link href="/terms">
+          Terms of Service <span>→</span>
+        </Link>
+      </nav>
+    </LegalShell>
   );
 }

@@ -1,197 +1,214 @@
-"use client";
+import type { CSSProperties } from "react";
+import { Phone } from "./_components/Phone";
+import { RevealOnScroll } from "./_components/RevealOnScroll";
+import { SiteFooter } from "./_components/SiteFooter";
+import { SiteHeader } from "./_components/SiteHeader";
+import { WaitlistForm } from "./_components/WaitlistForm";
 
-import { useEffect, useState, useRef, FormEvent } from "react";
-import Image from "next/image";
+const TRIO_SIZES = "(max-width: 640px) 46vw, (max-width: 1240px) 27vw, 330px";
+const STEP_SIZES = "(max-width: 640px) 62vw, 300px";
 
-function useReveal() {
-  const ref = useRef<HTMLDivElement>(null);
-  const [revealed, setRevealed] = useState(false);
+const BECOMING_ALT =
+  "Who are you becoming? Disciplined, Focused and Healthy picked";
+const COMPOSE_ALT = "Writing today's proof: 3 hours of studying, tagged Focused";
+const FEED_ALT = "The community feed with friends' proofs of the day";
+const MAP_ALT = "Your worlds: floating islands, The Meadow, you are here, day 1 of 7";
 
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
+const STRUCK = [
+  { text: "Chud 🥀", i: "0s", d: ".75s" },
+  { text: "Loser 💔", i: ".12s", d: ".95s" },
+  { text: "Bum 😭", i: ".24s", d: "1.15s" },
+];
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setRevealed(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.15 }
-    );
-
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
-  return { ref, revealed };
-}
-
-function Step({ num, title, desc, img, alt }: { num: string; title: string; desc: string; img: string; alt: string }) {
-  const { ref, revealed } = useReveal();
-  return (
-    <div ref={ref} className={`step ${revealed ? "revealed" : ""}`}>
-      <div className="step-header">
-        <span className="n">{num}</span>
-        <h3>{title}</h3>
-      </div>
-      <p>{desc}</p>
-      <div className="step-img">
-        <Image src={img} alt={alt} width={280} height={560} sizes="(max-width: 480px) 360px, 280px" />
-      </div>
-    </div>
-  );
-}
-
-function HowSection() {
-  const { ref, revealed } = useReveal();
-  return (
-    <section ref={ref} className={`how wrap ${revealed ? "revealed" : ""}`}>
-      <h2>How RIZE works</h2>
-      <Step num="1." title="Decide who you're becoming." desc="Visualize the ideal version of yourself." img="/step1.png" alt="Decide who you're becoming" />
-      <Step num="2." title="Take action everyday." desc="Each proof takes you 1% closer to becoming who you want to be." img="/step2.png" alt="Take action everyday" />
-      <Step num="3." title="Rise up together." desc="Post your wins, keep yourself accountable, grow with your generation." img="/step3.png" alt="Rise up together" />
-    </section>
-  );
-}
-
-// Loops newsletter form endpoint, plus the mailing list new signups land in.
-// The list must be public in Loops — the form endpoint silently ignores
-// private lists, and the signup still succeeds without joining one.
-const LOOPS_FORM_ID = "cmn85yiux0kp10i0qxkxjaca3";
-const LOOPS_MAILING_LIST_ID = "cmtxjovzs5hrs0jzaa7cc12p8";
-
-function WaitlistForm({ id }: { id: string }) {
-  const [email, setEmail] = useState("");
-  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
-  const [errorMsg, setErrorMsg] = useState("");
-
-  async function handleSubmit(e: FormEvent) {
-    e.preventDefault();
-    setErrorMsg("");
-
-    const trimmedEmail = email.trim();
-    if (!trimmedEmail || !trimmedEmail.includes("@")) {
-      setErrorMsg("Please enter a valid email.");
-      setStatus("error");
-      return;
-    }
-
-    setStatus("submitting");
-
-    try {
-      const res = await fetch(`https://app.loops.so/api/newsletter-form/${LOOPS_FORM_ID}`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/x-www-form-urlencoded",
-        },
-        body: `email=${encodeURIComponent(trimmedEmail)}&mailingLists=${encodeURIComponent(LOOPS_MAILING_LIST_ID)}`,
-      });
-
-      if (res.ok) {
-        setStatus("success");
-        setEmail("");
-      } else {
-        setStatus("error");
-        setErrorMsg("Something went wrong — try again.");
-      }
-    } catch {
-      setStatus("error");
-      setErrorMsg("Something went wrong — try again.");
-    }
-  }
-
-  if (status === "success") {
-    return (
-      <div className="success show">
-        <div className="big">You&apos;re in.</div>
-        <p>You&apos;ll be first through the door when RIZE opens.</p>
-        <p className="note">
-          ❗️We sent you a confirmation email — check your Promotions tab if you don&apos;t see it
-          in your inbox.
-        </p>
-      </div>
-    );
-  }
-
-  return (
-    <>
-      <form id={id} onSubmit={handleSubmit} noValidate>
-        <input
-          type="email"
-          name="email"
-          placeholder="Your email"
-          required
-          autoComplete="email"
-          inputMode="email"
-          aria-label="Your email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-        />
-        <button type="submit" disabled={status === "submitting"}>
-          {status === "submitting" ? "Joining…" : "Join the waitlist"}
-        </button>
-      </form>
-      {status === "error" && <div className="form-error show">{errorMsg}</div>}
-    </>
-  );
-}
+const FACES = [
+  { emoji: "👩🏽", c: "#F3D9C2", d: "0s", y: "14px" },
+  { emoji: "👱‍♀️", c: "#DCE7F2", d: "-.5s", y: "6px" },
+  { emoji: "👩🏻‍🦰", c: "#EBD9EA", d: "-1s", y: "-2px" },
+  { emoji: "✦", you: true, d: "-1.5s", y: "-12px" },
+  { emoji: "🧔🏾", c: "#DDEBD3", d: "-2s", y: "-2px" },
+  { emoji: "👩🏿", c: "#F6DCCF", d: "-2.5s", y: "6px" },
+  { emoji: "👦🏻", c: "#D3E9EA", d: "-3s", y: "14px" },
+];
 
 export default function Home() {
-  const [loaded, setLoaded] = useState(false);
-
-  useEffect(() => {
-    requestAnimationFrame(() => setLoaded(true));
-  }, []);
-
   return (
-    <div className={loaded ? "loaded" : ""}>
-      <header>
-        <div className="wrap header-inner">
-          <Image src="/logo.png" alt="RiZe" width={219} height={100} className="logo" priority />
-        </div>
-      </header>
+    <div className="home">
+      <SiteHeader />
 
-      <main>
-        <section className="hero wrap">
-          <div className="oldself" aria-hidden="true">
-            <i>Chud 🥀</i>
-            <i>Loser 💔</i>
-            <i>Bum 😭</i>
-          </div>
+      <section className="hero" id="top">
+        <div className="rays" aria-hidden="true" />
+
+        <div className="herotxt wrap">
+          <ul
+            className="struck"
+            aria-label="Not a chud, not a loser, not a bum"
+          >
+            {STRUCK.map((item) => (
+              <li
+                key={item.text}
+                style={{ "--i": item.i, "--d": item.d } as CSSProperties}
+              >
+                <s>{item.text}</s>
+              </li>
+            ))}
+          </ul>
 
           <h1>
-            No More Excuses…
-            <br />
-            <span className="h1-underline">Lock The F—k In</span>
+            <span className="l1">No More Excuses…</span>{" "}
+            <span className="l2">Lock The F—k In</span>
           </h1>
 
-          <p className="lede">
-            It&apos;s <em>not</em> over. Join the rest of Gen Z and rise up together.
+          <p className="sub">
+            It&rsquo;s <b>not</b> over. Join the rest of Gen Z and rise up
+            together.
           </p>
 
           <div className="signup">
             <WaitlistForm id="waitlist-form" />
-            <p className="micro">Launching soon on iPhone. Early members get first access.</p>
           </div>
-        </section>
 
-        <HowSection />
+          <p className="fine">
+            Launching soon on iPhone. Early members get first access.
+          </p>
+        </div>
 
-        <section className="bottom wrap">
-          <p className="cta-text">Join the community now.</p>
+        <div className="trio" aria-label="RiZe app screens">
+          <div className="tp a">
+            <div className="bob">
+              <Phone src="/app/becoming.jpg" alt={BECOMING_ALT} sizes={TRIO_SIZES} />
+            </div>
+          </div>
+          <div className="tp c">
+            <div className="bob">
+              <Phone src="/app/feed.jpg" alt={FEED_ALT} sizes={TRIO_SIZES} />
+            </div>
+          </div>
+          <div className="tp b">
+            <div className="bob">
+              <Phone
+                src="/app/compose.jpg"
+                alt={COMPOSE_ALT}
+                sizes={TRIO_SIZES}
+                priority
+              />
+            </div>
+          </div>
+          <div className="fade" aria-hidden="true" />
+        </div>
+      </section>
+
+      <section className="how" aria-labelledby="howh">
+        <div className="wrap">
+          <div className="secthead reveal">
+            <p className="eyebrow">How RiZe works</p>
+            <h2 id="howh">
+              <span>One proof a day.</span>{" "}
+              <span>
+                <em>Everyone climbing.</em>
+              </span>
+            </h2>
+          </div>
+
+          <div className="steps">
+            <article className="step reveal">
+              <div className="txt">
+                <span className="big" aria-hidden="true">
+                  01
+                </span>
+                <h3>Decide who you&rsquo;re becoming.</h3>
+                <p>Visualize the ideal version of yourself.</p>
+              </div>
+              <Phone src="/app/becoming.jpg" alt={BECOMING_ALT} sizes={STEP_SIZES} />
+            </article>
+
+            <article className="step flip reveal">
+              <div className="txt">
+                <span className="big" aria-hidden="true">
+                  02
+                </span>
+                <h3>Take action every day.</h3>
+                <p>
+                  Write what you&rsquo;ll prove today, then go do it. Each proof
+                  takes you 1% closer to becoming who you want to be.
+                </p>
+              </div>
+              <Phone src="/app/compose.jpg" alt={COMPOSE_ALT} sizes={STEP_SIZES} />
+            </article>
+
+            <article className="step reveal">
+              <div className="txt">
+                <span className="big" aria-hidden="true">
+                  03
+                </span>
+                <h3>
+                  Rise up <em>together.</em>
+                </h3>
+                <p>
+                  Post your wins, keep yourself accountable, grow with your
+                  generation.
+                </p>
+              </div>
+              <Phone src="/app/feed.jpg" alt={FEED_ALT} sizes={STEP_SIZES} />
+            </article>
+
+            <article className="step flip reveal">
+              <div className="txt">
+                <span className="big" aria-hidden="true">
+                  04
+                </span>
+                <h3>
+                  Level up in real life <em>and</em> in RiZe.
+                </h3>
+                <p>
+                  Every proof you keep moves you up the mountain. Watch your
+                  world grow as you do, and climb it with the whole community.
+                </p>
+              </div>
+              <Phone src="/app/map.jpg" alt={MAP_ALT} sizes={STEP_SIZES} />
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section className="join" id="join" aria-labelledby="joinh">
+        <div className="rays" aria-hidden="true" />
+        <div className="wrap reveal">
+          <ul className="faces" aria-label="People climbing together">
+            {FACES.map((face, index) => (
+              <li
+                key={index}
+                className={face.you ? "you" : undefined}
+                aria-label={face.you ? "You" : undefined}
+                style={
+                  {
+                    ...(face.c ? { "--c": face.c } : {}),
+                    "--d": face.d,
+                    "--y": face.y,
+                  } as CSSProperties
+                }
+              >
+                {face.emoji}
+              </li>
+            ))}
+          </ul>
+
+          <h2 id="joinh">
+            Join the community <em>now.</em>
+          </h2>
+          <p className="sub">See you at the top.</p>
+
           <div className="signup">
             <WaitlistForm id="waitlist-form-2" />
           </div>
-        </section>
-      </main>
 
-      <footer className="wrap">
-        <span>RiZe · © 2026 Newbury AI LLC</span>
-        <a href="/support" className="footer-link">Support</a>
-        <a href="/privacy" className="footer-link">Privacy</a>
-      </footer>
+          <p className="fine">
+            Launching soon on iPhone. Early members get first access.
+          </p>
+        </div>
+      </section>
+
+      <SiteFooter />
+      <RevealOnScroll />
     </div>
   );
 }

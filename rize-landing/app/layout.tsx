@@ -1,31 +1,43 @@
-import type { Metadata } from "next";
-import { Fraunces, Instrument_Sans } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Lora, Inter } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
-const fraunces = Fraunces({
+const lora = Lora({
   variable: "--font-serif",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  style: ["normal", "italic"],
+  display: "swap",
 });
 
-const instrumentSans = Instrument_Sans({
+const inter = Inter({
   variable: "--font-sans",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "RIZE — No More Excuses. Lock In.",
+  title: "RiZe",
   description:
-    "RIZE is where our generation locks in. One meaningful action a day. Real evidence you're changing. Join the waitlist.",
+    "No more excuses. Prove one goal a day and climb the mountain with the rest of Gen Z.",
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#060B16",
+  colorScheme: "dark",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${fraunces.variable} ${instrumentSans.variable}`}
+      // `js` switches on the CSS entrance animations, matching the design's
+      // inline script. Set here so there is no flash of unanimated content.
+      className={`js ${lora.variable} ${inter.variable}`}
+      data-scroll-behavior="smooth"
     >
       <body>
         {children}
