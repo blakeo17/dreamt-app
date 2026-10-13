@@ -291,6 +291,13 @@ button:disabled {
   font-size: 15.5px;
 }
 
+.success p.note {
+  margin-top: 10px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: rgba(242, 237, 227, 0.45);
+}
+
 .form-error {
   display: none;
   margin-top: 12px;

@@ -107,6 +107,10 @@ function WaitlistForm({ id }: { id: string }) {
       <div className="success show">
         <div className="big">You&apos;re in.</div>
         <p>You&apos;ll be first through the door when RIZE opens.</p>
+        <p className="note">
+          ❗️We sent you a confirmation email — check your Promotions tab if you don&apos;t see it
+          in your inbox.
+        </p>
       </div>
     );
   }
