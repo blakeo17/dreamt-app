@@ -11,7 +11,8 @@ const STEP_SIZES = "(max-width: 640px) 62vw, 300px";
 
 const BECOMING_ALT =
   "Who are you becoming? Disciplined, Focused and Healthy picked";
-const COMPOSE_ALT = "Writing today's proof: 3 hours of studying, tagged Focused";
+const COMPOSE_ALT =
+  "Writing your first proof: Workout for 2 hours, tagged Disciplined, with a gym photo added";
 const FEED_ALT = "The community feed with friends' proofs of the day";
 const MAP_ALT = "Your worlds: floating islands, The Meadow, you are here, day 1 of 7";
 
