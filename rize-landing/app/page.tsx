@@ -13,7 +13,10 @@ const BECOMING_ALT =
   "Who are you becoming? Disciplined, Focused and Healthy picked";
 const COMPOSE_ALT =
   "Writing your first proof: Workout for 2 hours, tagged Disciplined, with a gym photo added";
-const FEED_ALT = "The community feed with friends' proofs of the day";
+const FEED_ALT =
+  "The community feed: Sam proved Workout for 2 hours with a gym photo, 12 fires and 4 comments";
+const CLIMBER_ALT =
+  "Your climber: a custom avatar in a parka and helmet, with body, skin and hair options";
 const MAP_ALT = "Your worlds: floating islands, The Meadow, you are here, day 1 of 7";
 
 const STRUCK = [
@@ -158,6 +161,21 @@ export default function Home() {
               <div className="txt">
                 <span className="big" aria-hidden="true">
                   04
+                </span>
+                <h3>Make them look like you.</h3>
+                <p>
+                  Build your own climber. Every world you finish unlocks new
+                  gear, from a scarf at the top of the Mesa all the way to a
+                  summit flag.
+                </p>
+              </div>
+              <Phone src="/app/climber.jpg" alt={CLIMBER_ALT} sizes={STEP_SIZES} />
+            </article>
+
+            <article className="step reveal">
+              <div className="txt">
+                <span className="big" aria-hidden="true">
+                  05
                 </span>
                 <h3>
                   Level up in real life <em>and</em> in RiZe.
