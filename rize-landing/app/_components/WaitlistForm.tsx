@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useRef, useState, type FormEvent } from "react";
 import { bumpCount } from "../_lib/waitlistCount";
 
@@ -78,9 +79,32 @@ export function WaitlistForm({ id }: { id: string }) {
         <p className="t1">
           You&rsquo;ll be first through the door when RiZe opens.
         </p>
+        <div className="betacard">
+          <span className="new" aria-hidden="true">
+            New
+          </span>
+          <Image
+            className="ico"
+            src="/rize-app-icon.png"
+            alt=""
+            width={44}
+            height={44}
+          />
+          <div className="txt">
+            <h4>Want to test RiZe now?</h4>
+            <p>
+              Beta testing is open.{" "}
+              <b>
+                Reply to our welcome email with your name and one reason you
+                want in.
+              </b>{" "}
+              We&rsquo;re picking testers a few at a time.
+            </p>
+          </div>
+        </div>
         <p className="t2">
-          <b aria-hidden="true">!</b> We sent you a confirmation email. Check
-          your Promotions tab if you don&rsquo;t see it in your inbox.
+          <b aria-hidden="true">!</b> Don&rsquo;t see the email? Check your
+          Promotions tab.
         </p>
       </div>
     );

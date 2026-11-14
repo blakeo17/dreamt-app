@@ -422,7 +422,7 @@ form.wait button:disabled {
 
 .thanks .t2 {
   margin: 14px auto 0;
-  max-width: 36ch;
+  max-width: 42ch;
   font-size: 14.5px;
   line-height: 1.5;
   color: var(--ink3);
@@ -433,6 +433,88 @@ form.wait button:disabled {
   font-weight: 800;
   font-size: 1.15em;
   text-shadow: 0 0 12px rgba(255, 77, 77, 0.45);
+}
+
+/* The beta-testing callout inside the welcome card. */
+.thanks .betacard {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 20px 0 0;
+  padding: 16px 16px 15px;
+  border-radius: 18px;
+  text-align: left;
+  border: 1px solid rgba(74, 222, 128, 0.3);
+  background: linear-gradient(
+    150deg,
+    rgba(74, 222, 128, 0.11),
+    rgba(74, 222, 128, 0.03)
+  );
+}
+
+.thanks .betacard .new {
+  position: absolute;
+  top: -10px;
+  right: 12px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #e8695f;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  box-shadow: 0 4px 12px rgba(2, 6, 16, 0.45);
+}
+
+.thanks .betacard .ico {
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(2, 6, 16, 0.5);
+}
+
+.thanks .betacard h4 {
+  margin: 0 0 4px;
+  font-size: 16.5px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.thanks .betacard p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink2);
+}
+
+.thanks .betacard p b {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+@media (max-width: 420px) {
+  .thanks .betacard {
+    gap: 10px;
+    padding: 14px 13px 13px;
+  }
+
+  .thanks .betacard .ico {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+  }
+
+  .thanks .betacard h4 {
+    font-size: 15.5px;
+  }
+
+  .thanks .betacard p {
+    font-size: 14px;
+  }
 }
 
 @keyframes pop {
@@ -593,6 +675,99 @@ footer a:hover {
   z-index: 2;
   text-align: center;
   padding-top: clamp(28px, 6vw, 64px);
+}
+
+/* Hero beta banner. */
+.betabar {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px 11px;
+  max-width: 100%;
+  margin: 0 0 clamp(16px, 2.6vw, 26px);
+  padding: 8px 20px 8px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(74, 222, 128, 0.28);
+  background: linear-gradient(
+    100deg,
+    rgba(74, 222, 128, 0.14),
+    rgba(74, 222, 128, 0.04)
+  );
+  font-size: clamp(14px, 1.3vw, 16px);
+  line-height: 1.35;
+  color: var(--ink2);
+}
+
+.betabar .tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex: 0 0 auto;
+  padding: 5px 13px;
+  border-radius: 999px;
+  background: #4ade80;
+  color: #06230f;
+  font-size: 0.8em;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.betabar .tag i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #06230f;
+  opacity: 0.75;
+}
+
+.betabar .msg b {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.betabar .new {
+  position: absolute;
+  top: -10px;
+  right: 10px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #e8695f;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  box-shadow: 0 4px 12px rgba(2, 6, 16, 0.45);
+}
+
+.js .home .betabar {
+  opacity: 0;
+  animation: riseup 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 0.15s forwards;
+}
+
+/* On phones the banner becomes a rounded block so the copy can breathe. */
+@media (max-width: 680px) {
+  .betabar {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: fit-content;
+    margin-inline: auto;
+    padding: 12px 14px 13px;
+    border-radius: 20px;
+  }
+
+  .betabar .msg {
+    max-width: 34ch;
+  }
+
+  .betabar .new {
+    right: 12px;
+  }
 }
 
 .struck {

@@ -44,6 +44,20 @@ export default function Home() {
         <div className="rays" aria-hidden="true" />
 
         <div className="herotxt wrap">
+          <p className="betabar">
+            <span className="tag">
+              <i aria-hidden="true" />
+              Beta open
+            </span>
+            <span className="msg">
+              Testing is live on iPhone.{" "}
+              <b>We&rsquo;re letting people in a few at a time.</b>
+            </span>
+            <span className="new" aria-hidden="true">
+              New
+            </span>
+          </p>
+
           <ul
             className="struck"
             aria-label="Not a chud, not a loser, not a bum"
