@@ -33,7 +33,7 @@ function CountPill({ count }: { count: number }) {
 
   return (
     <p
-      className="wlcount"
+      className="count"
       role="status"
       aria-live="polite"
       style={
@@ -42,7 +42,7 @@ function CountPill({ count }: { count: number }) {
           : ({ "--wl-delay": `${delay}ms` } as CSSProperties)
       }
     >
-      <span className="dot" aria-hidden="true" />
+      <span className="live" aria-hidden="true" />
       <span>
         Join{" "}
         <b key={count} className={isUpdate ? "n bump" : "n"}>

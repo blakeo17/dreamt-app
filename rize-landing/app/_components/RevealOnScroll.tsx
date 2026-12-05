@@ -3,33 +3,33 @@
 import { useEffect } from "react";
 
 /**
- * Hides any `.reveal` section that starts below the fold, then fades it up as
- * it scrolls into view. Mirrors the reveal script in the design file.
+ * Fades every `.rv` block up as it scrolls into view, matching the reveal
+ * script in the design file. If the browser has no IntersectionObserver, or
+ * the reader asked for less motion, everything is simply shown.
  */
 export function RevealOnScroll() {
   useEffect(() => {
-    if (!("IntersectionObserver" in window)) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const els = Array.from(document.querySelectorAll<HTMLElement>(".rv"));
 
-    const els = Array.from(
-      document.querySelectorAll<HTMLElement>(".reveal")
-    );
+    const showAll = () => els.forEach((el) => el.classList.add("in"));
 
-    els.forEach((el) => {
-      if (el.getBoundingClientRect().top > window.innerHeight * 0.92) {
-        el.classList.add("pre");
-      }
-    });
+    if (
+      !("IntersectionObserver" in window) ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      showAll();
+      return;
+    }
 
     const io = new IntersectionObserver(
       (entries) =>
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            entry.target.classList.remove("pre");
+            entry.target.classList.add("in");
             io.unobserve(entry.target);
           }
         }),
-      { rootMargin: "0px 0px -8% 0px" }
+      { threshold: 0.15 }
     );
 
     els.forEach((el) => io.observe(el));

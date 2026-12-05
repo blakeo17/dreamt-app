@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function SupportPage() {
   return (
-    <LegalShell current="support">
+    <LegalShell>
       <div className="top">
         <p className="eyebrow">Support</p>
         <h1>

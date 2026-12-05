@@ -91,14 +91,11 @@ export function WaitlistForm({ id }: { id: string }) {
             height={44}
           />
           <div className="txt">
-            <h4>Want to test RiZe now?</h4>
+            <h4>Want in early?</h4>
             <p>
-              Beta testing is open.{" "}
-              <b>
-                Reply to our welcome email with your name and one reason you
-                want in.
-              </b>{" "}
-              We&rsquo;re picking testers a few at a time.
+              Your welcome email has your{" "}
+              <b>invite to the RiZe Discord</b>. Get in early and see what
+              we&rsquo;re building before January 1.
             </p>
           </div>
         </div>
@@ -112,7 +109,7 @@ export function WaitlistForm({ id }: { id: string }) {
 
   return (
     <>
-      <form className="wait" id={id} onSubmit={handleSubmit} noValidate>
+      <form className="join" id={id} onSubmit={handleSubmit} noValidate>
         <label htmlFor={`${id}-email`} className="sr">
           Your email
         </label>
@@ -128,7 +125,7 @@ export function WaitlistForm({ id }: { id: string }) {
           value={email}
           onChange={(e) => setEmail(e.target.value)}
         />
-        <button type="submit" disabled={status === "submitting"}>
+        <button className="btn" type="submit" disabled={status === "submitting"}>
           {status === "submitting" ? "Joining…" : "Join the waitlist"}
         </button>
       </form>
