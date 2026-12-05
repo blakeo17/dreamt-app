@@ -777,6 +777,13 @@ a {
   .home .step.flip .txt {
     order: 0;
   }
+
+  /* Stacked under the copy, a 300px phone stands 650px tall and runs off the
+     bottom of the screen. A real handset's 390:844 can't be squashed, so the
+     width comes down instead and the whole step fits in view. */
+  .home .step .phone {
+    --w: min(240px, 52vw);
+  }
 }
 
 /* step 03 — world map slider */

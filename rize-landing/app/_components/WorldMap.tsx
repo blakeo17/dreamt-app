@@ -20,7 +20,7 @@ const WORLDS = [
 ];
 
 const START = 4; // open on World 5
-const SIZES = "(max-width: 405px) 74vw, 300px";
+const SIZES = "(max-width: 461px) 52vw, (max-width: 820px) 240px, 300px";
 
 export function WorldMap() {
   const trackRef = useRef<HTMLDivElement>(null);
