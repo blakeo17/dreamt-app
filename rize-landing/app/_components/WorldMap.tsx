@@ -102,7 +102,7 @@ export function WorldMap() {
                 width={585}
                 height={1266}
                 sizes={SIZES}
-                quality={88}
+                quality={95}
               />
             ))}
           </div>

@@ -29,7 +29,7 @@ export function Phone({
           alt={alt}
           fill
           sizes={sizes}
-          quality={88}
+          quality={95}
           priority={priority}
         />
         {children}

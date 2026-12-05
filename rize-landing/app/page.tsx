@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { HeroFire } from "./_components/HeroFire";
 import { LockerTabs } from "./_components/LockerTabs";
 import { Phone } from "./_components/Phone";
@@ -12,6 +13,14 @@ const FAN_MID_SIZES = "(max-width: 640px) 56vw, (max-width: 1260px) 27vw, 340px"
 const FAN_SIDE_SIZES = "(max-width: 640px) 46vw, (max-width: 1305px) 23vw, 300px";
 const STEP_SIZES = "(max-width: 405px) 74vw, 300px";
 
+// --i slides each word in, --d fires its strike-through. Same values the
+// production hero used.
+const STRUCK = [
+  { text: "Chud 🧌", i: "0s", d: ".75s" },
+  { text: "Loser 💔", i: ".12s", d: ".95s" },
+  { text: "Bum 😭", i: ".24s", d: "1.15s" },
+];
+
 export default function Home() {
   return (
     <div className="home">
@@ -24,14 +33,18 @@ export default function Home() {
           </div>
 
           <div className="struck">
-            <span>Chud 🧌</span>
-            <span>Loser 💔</span>
-            <span>Bum 😭</span>
+            {STRUCK.map((item) => (
+              <span
+                key={item.text}
+                style={{ "--i": item.i, "--d": item.d } as CSSProperties}
+              >
+                {item.text}
+              </span>
+            ))}
           </div>
 
           <h1>
-            No More Excuses…
-            <br />
+            <span className="l1">No More Excuses…</span>
             <span className="lock">Lock The F—k In</span>
           </h1>
 

@@ -236,22 +236,12 @@ a {
   height: 3px;
   border-radius: 3px;
   background: var(--gold2);
+  transform: scaleX(0);
   transform-origin: left;
-  animation: strike 0.6s cubic-bezier(0.6, 0, 0.2, 1) both;
-}
-
-.home .struck span:nth-child(2)::after {
-  animation-delay: 0.2s;
-}
-
-.home .struck span:nth-child(3)::after {
-  animation-delay: 0.4s;
+  animation: strike 0.45s cubic-bezier(0.7, 0, 0.3, 1) var(--d) forwards;
 }
 
 @keyframes strike {
-  from {
-    transform: scaleX(0);
-  }
   to {
     transform: scaleX(1);
   }
@@ -262,6 +252,11 @@ a {
   font: 700 clamp(44px, 8.4vw, 112px) / 1 var(--serif);
   letter-spacing: -0.025em;
   text-wrap: balance;
+}
+
+/* Its own line, so it can rise in separately from the gold one. */
+.home h1 .l1 {
+  display: block;
 }
 
 .home h1 .lock {
@@ -400,6 +395,112 @@ a {
   line-height: 1.45;
   color: #ff8a8a;
   text-wrap: balance;
+}
+
+/* ==========================================================================
+   Hero entrance
+   The staggered load-in from the production hero, timing and easing
+   unchanged. Everything hangs off `.js`, set on <html> in the layout, so the
+   hero is never left invisible if the stylesheet loads without it.
+   ========================================================================== */
+
+@keyframes riseup {
+  from {
+    opacity: 0;
+    transform: translateY(34px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes slidein {
+  from {
+    opacity: 0;
+    transform: translateX(-28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fadein {
+  to {
+    opacity: 1;
+  }
+}
+
+.js .home .pill {
+  opacity: 0;
+  animation: riseup 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 0.15s forwards;
+}
+
+/* Each word slides in on its own --i, then its strike sweeps on its --d. */
+.js .home .struck span {
+  opacity: 0;
+  animation: slidein 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) var(--i) forwards;
+}
+
+.js .home h1 .l1 {
+  opacity: 0;
+  animation: riseup 0.75s cubic-bezier(0.2, 0.8, 0.2, 1) 0.55s forwards;
+}
+
+.js .home h1 .lock {
+  opacity: 0;
+  animation: riseup 0.75s cubic-bezier(0.2, 0.8, 0.2, 1) 0.8s forwards;
+}
+
+.js .home .hero .sub {
+  opacity: 0;
+  animation: riseup 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 1.1s forwards;
+}
+
+/* The count rises in just after the sub line, the form just after the count.
+   --wl-delay is set on mount so the count keeps its place in the sequence
+   even though it only renders once the number has loaded. */
+.js .home .hero .count {
+  opacity: 0;
+  animation: riseup 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) var(--wl-delay, 1.15s)
+    forwards;
+}
+
+.js .home .hero form.join {
+  opacity: 0;
+  animation: riseup 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 1.25s forwards;
+}
+
+/* The fan keeps its own rotation, so this fades only. */
+.js .home .fan .phone {
+  opacity: 0;
+  animation: fadein 1s ease 1.3s forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .home .pill,
+  .js .home .struck span,
+  .js .home h1 .l1,
+  .js .home h1 .lock,
+  .js .home .hero .sub,
+  .js .home .hero .count,
+  .js .home .hero form.join,
+  .js .home .fan .phone {
+    animation: none !important;
+    opacity: 1 !important;
+  }
+
+  /* Everything but the fan phones, which keep their fanned-out transform. */
+  .js .home .pill,
+  .js .home .struck span,
+  .js .home h1 .l1,
+  .js .home h1 .lock,
+  .js .home .hero .sub,
+  .js .home .hero .count,
+  .js .home .hero form.join {
+    transform: none;
+  }
 }
 
 /* phone */
@@ -1053,8 +1154,10 @@ a {
     transition: none;
   }
 
+  /* Drawn, not swept: without this the line would sit at scaleX(0). */
   .home .struck span::after {
     animation: none;
+    transform: scaleX(1);
   }
 }
 

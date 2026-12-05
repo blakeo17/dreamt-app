@@ -39,7 +39,7 @@ export function LockerTabs() {
               alt={tab.alt}
               fill
               sizes={SIZES}
-              quality={88}
+              quality={95}
             />
           ))}
           {/* Sits over the app's own tab bar, so only those three strips
