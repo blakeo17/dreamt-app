@@ -169,6 +169,13 @@ a {
   font-size: 14px;
 }
 
+/* Thumb-sized on phones, the way the production nav was. */
+@media (max-width: 640px) {
+  .home nav .btn {
+    height: 44px;
+  }
+}
+
 .home .btn:focus-visible,
 .home input:focus-visible,
 .home a:focus-visible {

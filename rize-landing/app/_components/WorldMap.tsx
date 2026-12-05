@@ -99,8 +99,8 @@ export function WorldMap() {
                 key={world.src}
                 src={world.src}
                 alt={world.alt}
-                width={585}
-                height={1266}
+                width={780}
+                height={1688}
                 sizes={SIZES}
                 quality={95}
               />
