@@ -112,7 +112,7 @@ export function WaitlistForm({ id }: { id: string }) {
 
   return (
     <>
-      <form className="wait" id={id} onSubmit={handleSubmit} noValidate>
+      <form className="join" id={id} onSubmit={handleSubmit} noValidate>
         <label htmlFor={`${id}-email`} className="sr">
           Your email
         </label>
@@ -128,7 +128,7 @@ export function WaitlistForm({ id }: { id: string }) {
           value={email}
           onChange={(e) => setEmail(e.target.value)}
         />
-        <button type="submit" disabled={status === "submitting"}>
+        <button className="btn" type="submit" disabled={status === "submitting"}>
           {status === "submitting" ? "Joining…" : "Join the waitlist"}
         </button>
       </form>
