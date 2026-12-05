@@ -778,13 +778,46 @@ a {
     order: 0;
   }
 
-  /* Stacked under the copy, a 300px phone stands 601px tall and towers over
-     its own step. The 390:844 shape is a real handset and the screens are cut
-     to match, so the height can only come down by bringing the width down
-     with it — cropping would cut the Start button, the world card, the team
-     row and the locker grid, which is the point of each step. */
+  /* A 390:844 handset is 2.16x taller than it is wide, so sizing it off the
+     viewport's width alone lets it run away vertically. The third term caps
+     it against screen *height* instead: the mock never exceeds ~42% of the
+     viewport, whatever the device. Proportions stay exact — cropping would
+     cut the Start button, the world card, the team row and the locker grid,
+     which is the point of each step. */
   .home .step .phone {
-    --w: min(230px, 50vw);
+    --w: min(220px, 48vw, calc(42vh * 390 / 844));
+  }
+
+  /* The card itself was as much of the problem as the phone. */
+  .home .steps {
+    gap: 20px;
+  }
+
+  .home .step {
+    padding: 26px 20px 30px;
+    gap: 22px;
+  }
+
+  .home .num {
+    font-size: 72px;
+  }
+
+  .home .step h3 {
+    margin-top: 10px;
+  }
+
+  .home .step .txt p {
+    margin-top: 12px;
+  }
+}
+
+/* Dynamic viewport units dodge the mobile address bar; vh above is the
+   fallback for anything that lacks them. */
+@supports (height: 100svh) {
+  @media (max-width: 820px) {
+    .home .step .phone {
+      --w: min(220px, 48vw, calc(42svh * 390 / 844));
+    }
   }
 }
 
