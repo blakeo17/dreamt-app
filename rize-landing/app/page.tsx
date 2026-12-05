@@ -11,7 +11,7 @@ import { WorldMap } from "./_components/WorldMap";
 
 const FAN_MID_SIZES = "(max-width: 640px) 56vw, (max-width: 1260px) 27vw, 340px";
 const FAN_SIDE_SIZES = "(max-width: 640px) 46vw, (max-width: 1305px) 23vw, 300px";
-const STEP_SIZES = "(max-width: 405px) 74vw, 300px";
+const STEP_SIZES = "(max-width: 460px) 50vw, (max-width: 820px) 230px, 300px";
 
 // --i slides each word in, --d fires its strike-through. Same values the
 // production hero used.

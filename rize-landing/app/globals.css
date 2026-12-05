@@ -777,6 +777,15 @@ a {
   .home .step.flip .txt {
     order: 0;
   }
+
+  /* Stacked under the copy, a 300px phone stands 601px tall and towers over
+     its own step. The 390:844 shape is a real handset and the screens are cut
+     to match, so the height can only come down by bringing the width down
+     with it — cropping would cut the Start button, the world card, the team
+     row and the locker grid, which is the point of each step. */
+  .home .step .phone {
+    --w: min(230px, 50vw);
+  }
 }
 
 /* step 03 — world map slider */

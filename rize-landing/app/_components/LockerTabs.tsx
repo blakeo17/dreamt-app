@@ -22,7 +22,7 @@ const TABS = [
 ];
 
 const OPENS_ON = 1; // the Outfit tab, as the design opens
-const SIZES = "(max-width: 405px) 74vw, 300px";
+const SIZES = "(max-width: 460px) 50vw, (max-width: 820px) 230px, 300px";
 
 export function LockerTabs() {
   const [active, setActive] = useState(OPENS_ON);
