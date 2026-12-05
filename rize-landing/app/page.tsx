@@ -49,7 +49,7 @@ export default function Home() {
           </h1>
 
           <p className="sub">
-            Set a goal. Do one habit a day. Climb with your friends
+            It&rsquo;s not over. Join the rest of Gen Z and rise up together.
           </p>
 
           <WaitlistCount />

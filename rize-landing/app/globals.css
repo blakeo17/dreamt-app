@@ -368,7 +368,11 @@ a {
     padding: 8px;
   }
 
+  /* Stacked, the form's main axis is vertical, so the input's `flex: 1`
+     resolves flex-basis against height and collapses it to one line of text —
+     a ~20px tap target. Opting out of flex lets the 48px height stand. */
   .home form.join input {
+    flex: none;
     height: 48px;
     text-align: center;
   }
