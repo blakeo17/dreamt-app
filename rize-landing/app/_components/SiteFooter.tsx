@@ -41,7 +41,7 @@ export function SiteFooter() {
           </div>
         </div>
         <div className="fbot">
-          <span>© 2027 Newbury AI LLC</span>
+          <span>© 2026 Newbury AI LLC</span>
           <div className="flinks">
             <Link href="/privacy">Privacy</Link>
             <Link href="/terms">Terms</Link>
