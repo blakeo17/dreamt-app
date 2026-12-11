@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { DocShell } from "../_components/DocShell";
 
 export const metadata: Metadata = {
-  title: "RiZe Privacy Policy",
-  description: "How RiZe handles your information.",
+  title: "RIZE Privacy Policy",
+  description: "How RIZE handles your information.",
 };
 
 export default function PrivacyPage() {

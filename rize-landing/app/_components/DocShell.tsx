@@ -19,10 +19,10 @@ export function DocShell({
     <div className="doc">
       <header className="top">
         <Link className="back" href="/">
-          ← Back to RiZe
+          ← Back to RIZE
         </Link>
-        <Link className="logo" href="/" aria-label="RiZe home">
-          Ri<i>Z</i>e
+        <Link className="logo" href="/" aria-label="RIZE home">
+          RI<i>Z</i>E
         </Link>
       </header>
 
@@ -37,7 +37,7 @@ export function DocShell({
 
         {children}
 
-        <div className="foot">RiZe · © 2026 Newbury AI LLC</div>
+        <div className="foot">RIZE · © 2026 Newbury AI LLC</div>
       </main>
     </div>
   );

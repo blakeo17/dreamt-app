@@ -11,10 +11,10 @@ export function LegalShell({ children }: { children: ReactNode }) {
       <header>
         <div className="wrap">
           <Link className="back" href="/">
-            <span aria-hidden="true">←</span> Back to RiZe
+            <span aria-hidden="true">←</span> Back to RIZE
           </Link>
-          <Link className="logo" href="/" aria-label="RiZe home">
-            Ri<b>Z</b>e
+          <Link className="logo" href="/" aria-label="RIZE home">
+            RI<b>Z</b>E
           </Link>
         </div>
       </header>
@@ -22,7 +22,7 @@ export function LegalShell({ children }: { children: ReactNode }) {
       <main className="wrap">{children}</main>
 
       <footer>
-        <span>RiZe · © 2026 Newbury AI LLC</span>
+        <span>RIZE · © 2026 Newbury AI LLC</span>
         <div className="links">
           <Link href="/support" aria-current="page">
             Support

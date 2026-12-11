@@ -85,7 +85,7 @@ export default function Home() {
       <section className="how" id="how">
         <div className="wrap">
           <div className="head rv">
-            <div className="eyebrow">How RiZe works</div>
+            <div className="eyebrow">How RIZE works</div>
             <h2>
               Set your goal,
               <br />

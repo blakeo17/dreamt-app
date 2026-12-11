@@ -3,8 +3,8 @@ import Link from "next/link";
 import { LegalShell } from "../_components/LegalShell";
 
 export const metadata: Metadata = {
-  title: "RiZe Support",
-  description: "Get help with RiZe.",
+  title: "RIZE Support",
+  description: "Get help with RIZE.",
 };
 
 export default function SupportPage() {

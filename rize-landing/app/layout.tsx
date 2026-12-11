@@ -17,7 +17,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "RiZe",
+  title: "RIZE",
   description:
     "No more excuses. Prove one goal a day and climb the mountain with the rest of Gen Z.",
 };

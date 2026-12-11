@@ -1,5 +1,5 @@
 /* ==========================================================================
-   RiZe — tryrize.app
+   RIZE — tryrize.app
    Ported from the approved design files in RiZe_1.0_landing/.
    The landing page lives under .home, the support page under .legal and the
    privacy/terms pages under .doc, because the three designs give different
@@ -72,7 +72,7 @@ a {
 }
 
 /* ==========================================================================
-   Landing page (RiZe 1.0)
+   Landing page (RIZE 1.0)
    ========================================================================== */
 
 .home {

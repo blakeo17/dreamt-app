@@ -3,8 +3,8 @@ import Link from "next/link";
 import { DocShell } from "../_components/DocShell";
 
 export const metadata: Metadata = {
-  title: "RiZe Terms of Service",
-  description: "The terms you agree to when you use RiZe.",
+  title: "RIZE Terms of Service",
+  description: "The terms you agree to when you use RIZE.",
 };
 
 export default function TermsPage() {

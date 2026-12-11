@@ -77,7 +77,7 @@ export function WaitlistForm({ id }: { id: string }) {
           You&rsquo;re <em>in.</em>
         </h3>
         <p className="t1">
-          You&rsquo;ll be first through the door when RiZe opens.
+          You&rsquo;ll be first through the door when RIZE opens.
         </p>
         <div className="betacard">
           <span className="new" aria-hidden="true">
@@ -94,7 +94,7 @@ export function WaitlistForm({ id }: { id: string }) {
             <h4>Want in early?</h4>
             <p>
               Your welcome email has your{" "}
-              <b>invite to the RiZe Discord</b>. Get in early and see what
+              <b>invite to the RIZE Discord</b>. Get in early and see what
               we&rsquo;re building before January 1.
             </p>
           </div>
