@@ -19,7 +19,7 @@ export default function TermsPage() {
       intro={
         <>
           These terms are the deal between you and Newbury AI LLC, the team
-          behind RiZe, for using the RiZe app and tryrize.app. By using RiZe,
+          behind RIZE, for using the RIZE app and tryrize.app. By using RIZE,
           you agree to them and to our{" "}
           <Link className="inl" href="/privacy">
             Privacy Policy
@@ -29,9 +29,9 @@ export default function TermsPage() {
       }
     >
       <section>
-        <h2>Using RiZe</h2>
+        <h2>Using RIZE</h2>
         <p>
-          You need to be 13 or older to use RiZe, and if you&rsquo;re under 18,
+          You need to be 13 or older to use RIZE, and if you&rsquo;re under 18,
           a parent or guardian needs to be okay with it. Keep your login safe.
           You&rsquo;re responsible for what happens on your account.
         </p>
@@ -40,7 +40,7 @@ export default function TermsPage() {
       <section>
         <h2>Look after yourself</h2>
         <p>
-          RiZe is here to keep you motivated. It isn&rsquo;t medical, mental
+          RIZE is here to keep you motivated. It isn&rsquo;t medical, mental
           health, fitness, nutrition, financial, or legal advice. You choose
           your habits, so do them safely. Never risk your health or anyone
           else&rsquo;s to keep a streak. Anything you do is at your own risk.
@@ -62,7 +62,7 @@ export default function TermsPage() {
       <section>
         <h2>Subscriptions</h2>
         <p>
-          RiZe needs a subscription, which you buy through Apple. You&rsquo;ll
+          RIZE needs a subscription, which you buy through Apple. You&rsquo;ll
           see the price and plan length before you buy. A free trial turns into
           a paid plan when it ends, and plans renew automatically, unless you
           cancel at least 24 hours before. You can manage or cancel anytime in
@@ -76,7 +76,7 @@ export default function TermsPage() {
         <h2>Your content</h2>
         <p>
           What you create is yours. You let us store it and show it where needed
-          to run RiZe. Your why, your Sherpa chats, your letter, and your
+          to run RIZE. Your why, your Sherpa chats, your letter, and your
           journal are just for you. Your profile, goals, and Community posts can
           be seen by other users, unless you make your account private or hide
           your goals in Settings, and your habits and notes can be seen by your
@@ -117,14 +117,14 @@ export default function TermsPage() {
       <section>
         <h2>The legal bits</h2>
         <p>
-          RiZe is provided as it is. We work hard on it, but we can&rsquo;t
+          RIZE is provided as it is. We work hard on it, but we can&rsquo;t
           promise it will always work perfectly or that your streaks or data
           will never be lost. As far as the law allows, we aren&rsquo;t liable
           for indirect losses, and our total liability is limited to what you
           paid us in the last 12 months, or $50 if that&rsquo;s more. These
-          terms are governed by California law. If you got RiZe from the App
+          terms are governed by California law. If you got RIZE from the App
           Store, Apple&rsquo;s standard app terms apply too, and Apple
-          isn&rsquo;t responsible for RiZe. We may update these terms, and
+          isn&rsquo;t responsible for RIZE. We may update these terms, and
           we&rsquo;ll let you know about big changes.
         </p>
       </section>
