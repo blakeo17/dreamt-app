@@ -91,11 +91,11 @@ export function WaitlistForm({ id }: { id: string }) {
             height={44}
           />
           <div className="txt">
-            <h4>Want in early?</h4>
+            <h4>Join the community</h4>
             <p>
               Your welcome email has your{" "}
-              <b>invite to the RIZE Discord</b>. Get in early and see what
-              we&rsquo;re building before January 1.
+              <b>invite to the RIZE Discord</b>. Meet the community and be
+              the first to know when we launch.
             </p>
           </div>
         </div>
