@@ -10,6 +10,9 @@ import { bumpCount } from "../_lib/waitlistCount";
 const LOOPS_FORM_ID = "cmn85yiux0kp10i0qxkxjaca3";
 const LOOPS_MAILING_LIST_ID = "cmtxjovzs5hrs0jzaa7cc12p8";
 
+// The App Store listing, open for pre-orders until launch day.
+const APP_STORE_URL = "https://apps.apple.com/app/id6827821640";
+
 export function WaitlistForm({ id }: { id: string }) {
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<
@@ -103,6 +106,20 @@ export function WaitlistForm({ id }: { id: string }) {
           <b aria-hidden="true">!</b> Don&rsquo;t see the email? Check your
           Promotions tab.
         </p>
+        <div className="preorder">
+          <p>
+            RIZE launches on the App Store January 1. Pre-order it now and it
+            downloads automatically on launch day.
+          </p>
+          <a
+            className="btn"
+            href={APP_STORE_URL}
+            target="_blank"
+            rel="noopener"
+          >
+            Pre-order on the App Store
+          </a>
+        </div>
       </div>
     );
   }

@@ -1339,10 +1339,36 @@ a {
   font-weight: 700;
 }
 
+/* The pre-order ask, set off below the welcome-email message. */
+.home .thanks .preorder {
+  margin: 20px 0 0;
+  padding: 20px 0 0;
+  border-top: 1px solid var(--line);
+}
+
+.home .thanks .preorder p {
+  margin: 0 auto;
+  max-width: 40ch;
+  font-size: 15.5px;
+  line-height: 1.5;
+  color: var(--ink2);
+}
+
+/* Full width, so the label always has the whole card to fit in. */
+.home .thanks .preorder .btn {
+  width: 100%;
+  margin: 16px 0 0;
+  padding: 0 12px;
+}
+
 @media (max-width: 420px) {
   .home .thanks {
     border-radius: 24px;
     padding: 26px 20px 24px;
+  }
+
+  .home .thanks .preorder p {
+    font-size: 14.5px;
   }
 
   .home .thanks .betacard {
@@ -1362,6 +1388,13 @@ a {
 
   .home .thanks .betacard p {
     font-size: 14px;
+  }
+}
+
+/* The narrowest phones: keep a little air either side of the label. */
+@media (max-width: 360px) {
+  .home .thanks .preorder .btn {
+    font-size: 15px;
   }
 }
 
